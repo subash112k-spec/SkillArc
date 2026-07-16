@@ -14,7 +14,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #ffffff;
     --foreground: #ededed;
   }
 }
@@ -22,5 +22,392 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* font-family: Arial, Helvetica, sans-serif; */
 }
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.5s ease-out forwards;
+}
+/*  CARD STYLE */
+.swiper-slide {
+  opacity: 1;
+  transform: scale(0.9);
+  transition: all 0.4s ease;
+}
+
+.swiper-slide-active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.swiper-slide-active .cards {
+  background: white;
+  color: black;
+}
+
+.cards {
+  background: rgba(255, 255, 255, 0);
+  color: white;
+  /* backdrop-filter: blur(10px); */
+}
+
+/*  BASE DIAMOND */
+.diamond {
+  position: absolute;
+  bottom: -50px;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.504);
+  transform: rotate(45deg);
+  animation: floatUp 7s linear infinite;
+}
+
+/* SIZES */
+.diamond.small {
+  width: 20px;
+  height: 20px;
+}
+
+.diamond.medium {
+  width: 30px;
+  height: 30px;
+}
+
+.diamond.big {
+  width: 80px;
+  height: 80px;
+}
+
+/* ANIMATION */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-800px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* DELAYS */
+.delay-1000 {
+  animation-delay: 1s;
+}
+.delay-1500 {
+  animation-delay: 1.5s;
+}
+.delay-2000 {
+  animation-delay: 2s;
+}
+.delay-3000 {
+  animation-delay: 3s;
+}
+/*  DOT BASE */
+.custom-pagination .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.681);
+  width: 10px;
+  height: 10px;
+  opacity: 1;
+}
+
+/* ACTIVE DOT */
+.custom-pagination .swiper-pagination-bullet-active {
+  background: white;
+  width: 20px;
+  border-radius: 10px;
+}
+@keyframes floatUpDown {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: floatUpDown 3s ease-in-out infinite;
+}
+
+/* SCROLL ANIMATION */
+.card.show {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* CIRCLE BASE */
+.circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  /* background: radial-gradient(circle, #a461e8, #6b21a8); */
+  width: 0;
+  height: 0;
+  z-index: 0;
+  transition: all 0.6s ease;
+}
+
+/* DIFFERENT SPEED */
+.circle.small { transition-delay: 0.1s;
+background-color: #e047fe;
+}
+.circle.medium { transition-delay: 0.2s;
+background-color: #e047fe8c;
+}
+.circle.big { transition-delay: 0.3s;
+background-color: #ecadf811;
+}
+
+/*  HOVER EXPAND */
+.group:hover .small {
+  width: 200px;
+  height: 200px;
+}
+
+.group:hover .medium {
+  width: 400px;
+  height: 400px;
+}
+
+.group:hover .big {
+  width: 650px;
+  height: 650px;
+}
+
+/*  BG COLOR CHANGE */
+.card:hover {
+  background: #a461e8;
+}
+
+.dott{
+background-color: #f8f8f851; 
+}
+
+.card {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.9s ease;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.item{
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.9s ease;
+}
+
+.show-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Growth Section */
+/* LEFT CONTENT */
+.slide-left {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: all 1s ease;
+}
+
+.stats-section.active .slide-left {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/*  COMMON CIRCLE STYLE */
+.circle-item {
+
+  width: 214px;
+  height: 214px;
+
+  border-radius: 9999px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  opacity: 0;
+  transform: scale(0.2);
+
+  transition: all 0.8s ease;
+}
+
+/*  POSITIONS */
+.circle1 {
+  background: #c8f7ff;
+  /* left: 20px;
+  top: 76px; */
+}
+
+.circle2 {
+  background: #f1d7ff;
+  /* top: 0;
+  left: 250px; */
+}
+
+.circle3 {
+  background: #ffdce7;
+  /* left: 480;
+  top: 76px; */
+}
+
+/*  ACTIVE ANIMATION */
+.stats-section.active .circle-item {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/*  DELAYS */
+.stats-section.active .circle1 {
+  transition-delay: 0.2s;
+}
+
+.stats-section.active .circle2 {
+  transition-delay: 0.5s;
+}
+
+.stats-section.active .circle3 {
+  transition-delay: 0.8s;
+}
+
+
+/* Creative Section */
+/*  FLOATING MAIN IMAGE */
+.main-image {
+  animation: floatImage 4s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/*  ZOOM FADE SHAPES */
+/* .zoom-shapes img {
+  opacity: 0;
+  transform: scale(0.3) translateY(50px);
+
+  transition: all 1s ease;
+} */
+
+/* ACTIVE */
+/* .creative-section.active .zoom-shapes img {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+} */
+
+/* DELAYS */
+/* .creative-section.active .zoom-shapes img {
+  transition-delay: 0.6s;
+} */
+.zoom-shapes img {
+  width: 300px;
+  height: 300px;
+  animation: zoomImage 10s infinite;
+}
+@keyframes zoomImage {
+  0%   { width:150px; height:150px;}
+  10%   { width:152px; height:152px;}
+  20%   { width:154px; height:154px;}
+  30%  { width:156px; height:156px;}
+  40%  { width:158px; height:158px;}
+  50%  { width:160px; height:160px;}
+  60% { width:158px; height:158px;}
+  70% { width:156px; height:156px;}
+  80% { width:154px; height:154px;}
+  90% { width:152px; height:152px;}
+  100% { width:150px; height:150px;}
+}
+
+/* project page */
+/* FLOAT LEFT IMAGE */
+.float-image {
+  animation: floatLeft 4s ease-in-out infinite;
+}
+
+@keyframes floatLeft {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* FLOAT RIGHT IMAGE */
+.float-image2 {
+  animation: floatRight 5s ease-in-out infinite;
+}
+
+@keyframes floatRight {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(25px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* RUNNING BORDER */
+.animated-border {
+  background: linear-gradient(
+    90deg,
+    #034edc,
+    #6c4ef5,
+    #00c6ff,
+    #034edc
+  );
+
+  background-size: 300% 300%;
+
+  animation: borderRun 5s linear infinite;
+}
+
+@keyframes borderRun {
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
